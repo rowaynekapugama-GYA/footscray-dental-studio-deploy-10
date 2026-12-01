@@ -1,20 +1,20 @@
-# Dr Nikhat Hashmi Syeda: Profile Page Copy
+# Dr Nikhat Syeda: Profile Page Copy
 
 Source: "Dr Nikhat Syeda Footscray Dental Studio Website Content" (supplied 1 Dec 2026). Wording
 as supplied; the only edits are links added to existing service pages and the phone number.
 The document's compliance and internal review notes are not published.
 
 **URL:** /dentists/dr-nikhat/
-**SEO Title Tag:** Dr Nikhat Hashmi Syeda | Dentist in Footscray | Footscray Dental Studio
-**Meta Description:** Meet Dr Nikhat Hashmi Syeda, a general dentist at Footscray Dental Studio, 289 Barkly St, Footscray, with interests in restorative, rehabilitative and aesthetic dentistry. Book online or call (03) 7044 7722.
+**SEO Title Tag:** Dr Nikhat Syeda | Dentist in Footscray | Footscray Dental Studio
+**Meta Description:** Meet Dr Nikhat Syeda, a general dentist at Footscray Dental Studio, 289 Barkly St, Footscray, with interests in restorative, rehabilitative and aesthetic dentistry. Book online or call (03) 7044 7722.
 
-## H1: Dr Nikhat Hashmi Syeda
+## H1: Dr Nikhat Syeda
 
 BDS (India), ADC Certified | General Dentist | Footscray Dental Studio, Footscray
 
 ## Meet Dr Nikhat
 
-Dr Nikhat Hashmi Syeda is a general dentist who also treats patients at Footscray Dental Studio in Footscray. She completed her Bachelor of Dental Surgery (BDS) in India and is certified by the Australian Dental Council (ADC) in Melbourne, which means she has met the standards required to register and practise dentistry in Australia.
+Dr Nikhat Syeda is a general dentist who also treats patients at Footscray Dental Studio in Footscray. She completed her Bachelor of Dental Surgery (BDS) in India and is certified by the Australian Dental Council (ADC) in Melbourne, which means she has met the standards required to register and practise dentistry in Australia.
 
 Dr Nikhat's interests are restorative, rehabilitative and aesthetic dentistry. She aims to give every patient careful, comfortable treatment, and she is continuing her professional development by undertaking a Postgraduate Diploma in Advanced Restorative and Aesthetic Dentistry, which is currently in progress.
 
@@ -23,7 +23,7 @@ Dr Nikhat's interests are restorative, rehabilitative and aesthetic dentistry. S
 - Bachelor of Dental Surgery (BDS), India
 - ADC Certified (Australian Dental Council), Melbourne
 - Postgraduate Diploma in Advanced Restorative and Aesthetic Dentistry (currently in progress)
-- AHPRA Registered Dentist, General Registration
+- AHPRA Registered Dentist, General Registration (DEN0004074947)
 
 ## Professional Background
 

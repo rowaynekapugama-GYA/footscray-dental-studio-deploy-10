@@ -139,3 +139,9 @@ This revision is a complete visual redesign of all 31 pages plus a real-imagery 
 - Meet the Team page: a "View full profile" button under each bio. The link belongs to each person's entry in the dashboard (team[].profile), so reordering the team keeps every button with the right person; cms/fixes.ts adds the links to the live database once. A practitioner without a profile page simply has no button.
 - Dashboard: the four pages appear under a new "Team" group in Pages, every heading, paragraph, list and FAQ editable like the service pages. Saving the team list keeps the profile links (cms/editor.ts).
 - SEO: the pages are in sitemap.xml (build/blog.mjs picks up anything in site/dentists/) and on the Sitemap page. The old Ezy Dental Group addresses /dentists/dr-duy/ and /dentists/dr-zainab/ now 301 to the matching new pages instead of Meet the Team (content/old-domain-redirects.json and build/redirects.py; the CSV and .htaccess exports regenerated).
+
+## 3.4.1 (2 December 2026): Dr Nikhat's name, AHPRA numbers
+
+- At the practice's request, "Dr Nikhat Hashmi Syeda" is now "Dr Nikhat Syeda" everywhere: the menu, Meet the Team, her profile page (heading, bio, page title and description), the other dentists' pages and the Sitemap page. Changed in build/team.py, build/copy/30-dr-nikhat-syeda-profile-copy.md and content/site.json; cms/fixes.ts swaps the name in the live database on the next build.
+- AHPRA registration numbers supplied by the practice and added to the Qualifications & Registration lists: Dr Zainab DEN0002877145, Dr Nikhat DEN0004074947 (build/copy/29 and 30). All four profiles now show one.
+- Also confirmed by the practice, no change needed: Dr Adeela is an Invisalign provider, each dentist's listed treatments are correct, and the Glenroy Smiles Dental details stay.

@@ -26,7 +26,7 @@ Away from the practice, Dr Zainab loves to travel, enjoys discovering different 
 
 - Bachelor of Dental Surgery (BDS), Pakistan
 - ADC Certified (Australian Dental Council)
-- AHPRA Registered Dentist, General Registration
+- AHPRA Registered Dentist, General Registration (DEN0002877145)
 - Member, Australian Dental Association (ADA)
 
 ## Professional Background

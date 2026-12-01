@@ -27,9 +27,9 @@ TEAM_FEATURED = [
     ]},
     # Bio: the "Meet Nikhat" text from their Footscray content doc (1 Dec 2026),
     # also on their profile page (build/copy/30-dr-nikhat-syeda-profile-copy.md).
-    {"name": "Dr Nikhat Hashmi Syeda", "slug": "nikhat", "init": "N",
+    {"name": "Dr Nikhat Syeda", "slug": "nikhat", "init": "N",
      "photo": "https://i.imgur.com/4T1lHiu.jpeg", "bio": [
-        "Dr Nikhat Hashmi Syeda is a general dentist who also treats patients at Footscray Dental Studio in Footscray. She completed her Bachelor of Dental Surgery (BDS) in India and is certified by the Australian Dental Council (ADC) in Melbourne, which means she has met the standards required to register and practise dentistry in Australia.",
+        "Dr Nikhat Syeda is a general dentist who also treats patients at Footscray Dental Studio in Footscray. She completed her Bachelor of Dental Surgery (BDS) in India and is certified by the Australian Dental Council (ADC) in Melbourne, which means she has met the standards required to register and practise dentistry in Australia.",
         "Dr Nikhat's interests are restorative, rehabilitative and aesthetic dentistry. She aims to give every patient careful, comfortable treatment, and she is continuing her professional development by undertaking a Postgraduate Diploma in Advanced Restorative and Aesthetic Dentistry, which is currently in progress.",
     ]},
     # Added 1 Dec 2026 from "Dr Duy Doan Website Content" (the "Meet Dr Duy" text verbatim)
