@@ -13,6 +13,8 @@ import type { Payload } from 'payload'
  * "equipped with:" sits next to the equipment list. Only when both are present, unedited,
  * in the old order.
  * 28 Oct 2026: updated CareStack booking link (the old "&In=1#/home" link becomes "&ln=1").
+ * 1 Dec 2026: Dr Duy Doan added to the end of the Meet the Team list. Runs once (recorded in
+ * _fixes), so if he is later removed or edited in the dashboard, that change stays.
  */
 export const BOOKING_URL = 'https://onlineappointment.carestack.au/?dn=asmiles&ln=1'
 export const BOOKING_ATTRS = `href="${BOOKING_URL}" target="_blank" rel="noopener noreferrer"`
@@ -41,6 +43,16 @@ const replaceAll = (s: string) => REPLACE.reduce((acc, [a, b]) => acc.split(a).j
   .replace(BOOKING_BTN, (_m, q, cls) => `<a class=${q}btn${cls}${q} href=${q}${BOOKING_URL}${q} target=${q}_blank${q} rel=${q}noopener noreferrer${q}`)
 const WHY_OLD_ORDER = /<p>(Our team brings more than 20 years[^<]*equipped with:)<\/p>(\s*)<p>(We take the time to listen[^<]*)<\/p>/
 const swapWhy = (html: string) => html.replace(WHY_OLD_ORDER, (_m, intro, gap, close) => `<p>${close}</p>${gap}<p>${intro}</p>`)
+const FIX_ADD_DUY = 'add-dr-duy-doan-2026-12-01'
+const DR_DUY = { name: 'Dr Duy Doan', role: 'Dentist', photo: '/assets/img/team-duy.webp',
+  bio: "<p>Dr Duy Doan is a general dentist at Footscray Dental Studio in Footscray. He graduated from the University of Sydney in 2024 with a Doctor of Dental Medicine (DMD) and has been working as a dentist ever since. He has a particular interest in periodontal (gum) care and dental implants, and enjoys the variety of treatments he can provide as a general dentist.</p><p>Dr Duy's approach to patient care is built on the belief that everyone has to start somewhere. Whether you have been neglecting your dental care or have been looking after your oral health very well, nobody should feel ashamed of information they lack or of the efforts they have made to improve their own health.</p><p>He chose dentistry because he was passionate about biology and physiology during his studies and wanted to work in a hands-on field where he could put those interests to use and keep learning.</p><p>On his days off, Dr Duy enjoys going to the movies and making memories with close friends and loved ones.</p><p><strong>Qualifications:</strong> Doctor of Dental Medicine (DMD), University of Sydney, 2024. AHPRA registered dentist (general registration).</p>" }
+const addDuyOnce = (v: any) => {
+  if (!v || !Array.isArray(v.team)) return
+  const done: string[] = Array.isArray(v._fixes) ? v._fixes : []
+  if (done.includes(FIX_ADD_DUY)) return
+  if (!v.team.some((t: any) => /\bduy\b/i.test(String(t?.name || '')))) v.team.push({ ...DR_DUY })
+  v._fixes = [...done, FIX_ADD_DUY]
+}
 const isOldHours = (rows: any) => Array.isArray(rows) && rows.length === OLD_HOURS.length
   && rows.every((r: any, i: number) => String(r?.days || '').trim() === OLD_HOURS[i][0] && String(r?.time || '').trim() === OLD_HOURS[i][1])
 
@@ -49,6 +61,7 @@ function fix(obj: any): { value: any; changed: boolean } {
   const value = JSON.parse(replaceAll(before))
   if (value && isOldHours(value.hours)) value.hours = NEW_HOURS.map(h => ({ ...h }))
   if (value?.home && typeof value.home.why_text === 'string') value.home.why_text = swapWhy(value.home.why_text)
+  addDuyOnce(value)
   return { value, changed: JSON.stringify(value) !== before }
 }
 
@@ -58,7 +71,7 @@ export async function applyContentFixes(payload: Payload, log: (m: string) => vo
     const r = fix(store.data)
     if (r.changed) {
       await payload.updateGlobal({ slug: 'site-content' as any, data: { data: r.value } as any, overrideAccess: true, depth: 0 })
-      log('content fixes: updated the saved website content (phone, hours, map link, booking buttons and link, Why us order)')
+      log('content fixes: updated the saved website content (phone, hours, map link, booking buttons and link, Why us order, Dr Duy on the team page)')
     }
   }
   const settings: any = await payload.findGlobal({ slug: 'site-settings' as any, depth: 0, overrideAccess: true })

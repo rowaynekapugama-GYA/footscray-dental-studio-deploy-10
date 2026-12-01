@@ -1818,6 +1818,12 @@
       "name": "Dr. Nikhat H. Syeda",
       "role": "Dentist",
       "photo": "https://i.imgur.com/4T1lHiu.jpeg"
+    },
+    {
+      "bio": "<p>Dr Duy Doan is a general dentist at Footscray Dental Studio in Footscray. He graduated from the University of Sydney in 2024 with a Doctor of Dental Medicine (DMD) and has been working as a dentist ever since. He has a particular interest in periodontal (gum) care and dental implants, and enjoys the variety of treatments he can provide as a general dentist.</p><p>Dr Duy's approach to patient care is built on the belief that everyone has to start somewhere. Whether you have been neglecting your dental care or have been looking after your oral health very well, nobody should feel ashamed of information they lack or of the efforts they have made to improve their own health.</p><p>He chose dentistry because he was passionate about biology and physiology during his studies and wanted to work in a hands-on field where he could put those interests to use and keep learning.</p><p>On his days off, Dr Duy enjoys going to the movies and making memories with close friends and loved ones.</p><p><strong>Qualifications:</strong> Doctor of Dental Medicine (DMD), University of Sydney, 2024. AHPRA registered dentist (general registration).</p>",
+      "name": "Dr Duy Doan",
+      "role": "Dentist",
+      "photo": "/assets/img/team-duy.webp"
     }
   ],
   "about": {
@@ -2001,5 +2007,8 @@
     "intro": "<p>Below are our current offers for new and existing patients. All treatment recommendations are made following an individual consultation and assessment — suitability varies from patient to patient, and your dentist will always explain your options clearly before any treatment begins.</p>",
     "footnote": "Offers are subject to change and individual patient suitability, as determined at consultation. Terms and conditions apply — please contact the practice for full details.",
     "intro_heading": "Before You Book"
-  }
+  },
+  "_fixes": [
+    "add-dr-duy-doan-2026-12-01"
+  ]
 }

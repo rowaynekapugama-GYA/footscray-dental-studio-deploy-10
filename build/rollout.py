@@ -701,6 +701,16 @@ TEAM_FEATURED = [
         "Dr. Nikhat speaks English, Hindi, Urdu, Arabic, and Telugu, which allows her to connect with patients from a wide range of cultural backgrounds. She’s particularly focused on making dental care easy to understand and accessible to everyone who walks through the door.",
         "When she’s not at the practice, Dr. Nikhat enjoys interior design, travel, and hosting gatherings with family and friends — she loves turning spaces into welcoming environments and bringing people together for memorable occasions.",
     ]},
+    # Added 1 Dec 2026 from "Dr Duy Doan Website Content" (the "Meet Dr Duy" text verbatim)
+    # and his supplied headshot (cropped and compressed to /assets/img/team-duy.webp).
+    {"name": "Dr Duy Doan", "slug": "duy", "init": "D",
+     "photo": "/assets/img/team-duy.webp", "bio": [
+        "Dr Duy Doan is a general dentist at Footscray Dental Studio in Footscray. He graduated from the University of Sydney in 2024 with a Doctor of Dental Medicine (DMD) and has been working as a dentist ever since. He has a particular interest in periodontal (gum) care and dental implants, and enjoys the variety of treatments he can provide as a general dentist.",
+        "Dr Duy's approach to patient care is built on the belief that everyone has to start somewhere. Whether you have been neglecting your dental care or have been looking after your oral health very well, nobody should feel ashamed of information they lack or of the efforts they have made to improve their own health.",
+        "He chose dentistry because he was passionate about biology and physiology during his studies and wanted to work in a hands-on field where he could put those interests to use and keep learning.",
+        "On his days off, Dr Duy enjoys going to the movies and making memories with close friends and loved ones.",
+        "**Qualifications:** Doctor of Dental Medicine (DMD), University of Sydney, 2024. AHPRA registered dentist (general registration).",
+    ]},
 ]
 # Dr Alan and Dr Abu Baker removed from the page at the client's request pending their
 # photos and details; re-add them to TEAM_FEATURED when those come through.

@@ -120,3 +120,10 @@ This revision is a complete visual redesign of all 31 pages plus a real-imagery 
 
 - Client request: every booking button now opens the updated CareStack link https://onlineappointment.carestack.au/?dn=asmiles&ln=1 (was https://onlineappointment.carestack.au/?dn=asmiles&In=1#/home). Same buttons as 3.2.0, still in a new tab; nothing else changed.
 - Changed in BOOKING_URL (build/common.py, cms/fixes.ts, build/blog.mjs), the 23 button rows in content/site.json, and the regenerated pages in site/. cms/fixes.ts also swaps the old link for the new one in content saved in the live database on the next build (safe to repeat).
+
+## 3.3.0 (1 December 2026): Dr Duy Doan on Meet the Team
+
+- Client request: Dr Duy Doan added as the fourth practitioner on /meet-the-team/, after Dr Nikhat. Role "Dentist", the "Meet Dr Duy" text from his website content doc word for word, plus one line with his qualification (Doctor of Dental Medicine (DMD), University of Sydney, 2024) and AHPRA general registration.
+- Photo: his supplied headshot, cropped to the team photo shape and saved in the repo as site/assets/img/team-duy.webp (800 x 920, 22 KB). Not hotlinked.
+- Changed in TEAM_FEATURED (build/rollout.py), content/site.json (team), and the regenerated site/meet-the-team/index.html. cms/fixes.ts adds him to the team list saved in the live database on the next build. It runs once only (marked in _fixes), so if the practice later edits or removes him in the dashboard, that change is kept.
+- Left out for now, pending the practice's review notes in the content doc: the services list, suburbs served, "Why patients choose Dr Duy" and the FAQs (they suit a profile page of his own), and his AHPRA number (to be checked on the public register).
