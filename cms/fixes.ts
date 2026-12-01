@@ -1,4 +1,5 @@
 import type { Payload } from 'payload'
+import { createHash } from 'node:crypto'
 
 /**
  * One-off corrections to content already saved in the database, applied on every build
@@ -15,6 +16,10 @@ import type { Payload } from 'payload'
  * 28 Oct 2026: updated CareStack booking link (the old "&In=1#/home" link becomes "&ln=1").
  * 1 Dec 2026: Dr Duy Doan added to the end of the Meet the Team list. Runs once (recorded in
  * _fixes), so if he is later removed or edited in the dashboard, that change stays.
+ * 1 Dec 2026 (v3.4.0): each practitioner gets a link to their own profile page
+ * (/dentists/dr-<name>/), matched by name. Runs once, like the line above.
+ * 1 Dec 2026 (v3.4.0): Dr Adeela, Dr Zainab and Dr Nikhat get the bios and names from their new
+ * Footscray content docs. Runs once; a bio or name already changed in the dashboard is kept.
  */
 export const BOOKING_URL = 'https://onlineappointment.carestack.au/?dn=asmiles&ln=1'
 export const BOOKING_ATTRS = `href="${BOOKING_URL}" target="_blank" rel="noopener noreferrer"`
@@ -54,6 +59,44 @@ const addDuyOnce = (v: any) => {
   if (!v.team.some((t: any) => /\bduy\b/i.test(String(t?.name || '')))) v.team.push({ ...DR_DUY })
   v._fixes = [...done, FIX_ADD_DUY]
 }
+const FIX_PROFILE_LINKS = 'team-profile-links-2026-12-01'
+const PROFILE_LINKS: [RegExp, string][] = [
+  [/adeela/i, '/dentists/dr-adeela/'], [/zainab/i, '/dentists/dr-zainab/'],
+  [/nikhat/i, '/dentists/dr-nikhat/'], [/\bduy\b/i, '/dentists/dr-duy/'],
+]
+const addProfileLinksOnce = (v: any) => {
+  if (!v || !Array.isArray(v.team)) return
+  const done: string[] = Array.isArray(v._fixes) ? v._fixes : []
+  if (done.includes(FIX_PROFILE_LINKS)) return
+  for (const t of v.team) {
+    if (!t || t.profile) continue
+    const hit = PROFILE_LINKS.find(([re]) => re.test(String(t.name || '')))
+    if (hit) t.profile = hit[1]
+  }
+  v._fixes = [...done, FIX_PROFILE_LINKS]
+}
+const FIX_NEW_BIOS = 'team-new-bios-2026-12-01'
+const NEW_BIOS: { oldName: string; oldBioSha1: string; name: string; bio: string }[] = [
+  { oldName: "Dr Adeela Younis", oldBioSha1: '179499d50dbb3404428177629160df81a0145726', name: "Dr Adeela Younis",
+    bio: "<p>Dr Adeela Younis is a general and cosmetic dentist who also sees patients at Footscray Dental Studio in Footscray, bringing more than 19 years of experience in general dentistry. She graduated with a Bachelor of Dental Surgery (BDS) in 2007 and later gained her Australian Dental Council (ADC) certification, and has continued to build her skills through ongoing study and years of hands-on practice.</p><p>Dr Adeela's approach is calm, gentle and personalised. She wants every patient to feel comfortable, listened to and well informed, whether they are attending for a routine check-up, an urgent toothache or a larger treatment plan. She has worked alongside dental professionals in both Australia and overseas, and keeps up to date with current developments so that the options she discusses reflect contemporary, evidence-informed practice.</p><p>As a mother, Dr Adeela understands how daunting a dental visit can feel for children, and children's dentistry is one of her areas of interest. She takes her time with younger patients, helping them feel at ease and build positive experiences from an early age.</p><p>She speaks English, Urdu, Hindi and Punjabi, which helps her talk with patients and families from many backgrounds in the language they are most comfortable with.</p><p>For Dr Adeela, good dentistry is about relationships as much as treatment. She enjoys caring for individuals and families over the long term, and welcomes new patients at Footscray Dental Studio.</p>" },
+  { oldName: "Dr. Zainab Zahid", oldBioSha1: 'aa8a5dbc64ba098c63be6e3c1807f838436817a8', name: "Dr Zainab Zahid",
+    bio: "<p>Dr Zainab Zahid is a general dentist who also treats patients at Footscray Dental Studio in Footscray. She holds a Bachelor of Dental Surgery (BDS) from Pakistan and is certified by the Australian Dental Council (ADC), and has more than two years of clinical experience in general dentistry.</p><p>Dr Zainab's interests include preventive care, restorative dentistry, children's dentistry and tooth extractions. She believes good dental care starts with clear communication, so she takes time to explain what she finds and what your options are, and aims to keep every visit gentle and comfortable.</p><p>She keeps learning through continuing education, including both online and hands-on courses, so that her general dentistry skills keep developing.</p><p>Away from the practice, Dr Zainab loves to travel, enjoys discovering different cultures through their food, and likes spending time with family and friends.</p>" },
+  { oldName: "Dr. Nikhat H. Syeda", oldBioSha1: '2149870758f72c94940629ff20064c5961ae7b2c', name: "Dr Nikhat Hashmi Syeda",
+    bio: "<p>Dr Nikhat Hashmi Syeda is a general dentist who also treats patients at Footscray Dental Studio in Footscray. She completed her Bachelor of Dental Surgery (BDS) in India and is certified by the Australian Dental Council (ADC) in Melbourne, which means she has met the standards required to register and practise dentistry in Australia.</p><p>Dr Nikhat's interests are restorative, rehabilitative and aesthetic dentistry. She aims to give every patient careful, comfortable treatment, and she is continuing her professional development by undertaking a Postgraduate Diploma in Advanced Restorative and Aesthetic Dentistry, which is currently in progress.</p>" },
+]
+const sha1 = (s: string) => createHash('sha1').update(s, 'utf8').digest('hex')
+const newBiosOnce = (v: any) => {
+  if (!v || !Array.isArray(v.team)) return
+  const done: string[] = Array.isArray(v._fixes) ? v._fixes : []
+  if (done.includes(FIX_NEW_BIOS)) return
+  for (const t of v.team) {
+    const n = NEW_BIOS.find(x => x.oldName === t?.name || x.oldBioSha1 === sha1(String(t?.bio || '')))
+    if (!n) continue
+    if (t.name === n.oldName) t.name = n.name
+    if (sha1(String(t.bio || '')) === n.oldBioSha1) t.bio = n.bio
+  }
+  v._fixes = [...done, FIX_NEW_BIOS]
+}
 const isOldHours = (rows: any) => Array.isArray(rows) && rows.length === OLD_HOURS.length
   && rows.every((r: any, i: number) => String(r?.days || '').trim() === OLD_HOURS[i][0] && String(r?.time || '').trim() === OLD_HOURS[i][1])
 
@@ -63,6 +106,8 @@ function fix(obj: any): { value: any; changed: boolean } {
   if (value && isOldHours(value.hours)) value.hours = NEW_HOURS.map(h => ({ ...h }))
   if (value?.home && typeof value.home.why_text === 'string') value.home.why_text = swapWhy(value.home.why_text)
   addDuyOnce(value)
+  addProfileLinksOnce(value)
+  newBiosOnce(value)
   return { value, changed: JSON.stringify(value) !== before }
 }
 
@@ -72,7 +117,7 @@ export async function applyContentFixes(payload: Payload, log: (m: string) => vo
     const r = fix(store.data)
     if (r.changed) {
       await payload.updateGlobal({ slug: 'site-content' as any, data: { data: r.value } as any, overrideAccess: true, depth: 0 })
-      log('content fixes: updated the saved website content (phone, hours, map link, booking buttons and link, Why us order, Dr Duy on the team page)')
+      log('content fixes: updated the saved website content (phone, hours, map link, booking buttons and link, Why us order, Dr Duy on the team page, profile links, new team bios)')
     }
   }
   const settings: any = await payload.findGlobal({ slug: 'site-settings' as any, depth: 0, overrideAccess: true })

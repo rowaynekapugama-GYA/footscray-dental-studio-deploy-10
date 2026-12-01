@@ -248,6 +248,10 @@ function writeSitemap(posts, indexPages) {
     ['/services/restorative/crowns-bridges/', '0.7', 'monthly'], ['/services/restorative/root-canal/', '0.8', 'monthly'], ['/services/restorative/dental-implants/', '0.8', 'monthly'], ['/services/restorative/all-on-x-implants/', '0.8', 'monthly'],
     ['/services/restorative/dentures/', '0.7', 'monthly'], ['/services/emergency-dentistry/', '0.9', 'monthly'], ['/services/childrens-dentistry/', '0.7', 'monthly'], ['/special-offers/', '0.8', 'weekly'],
     ['/patient-info/', '0.9', 'monthly'], ['/contact/', '0.8', 'monthly'], ['/sitemap/', '0.3', 'yearly'], ['/privacy-policy/', '0.2', 'yearly'], ['/terms/', '0.2', 'yearly']]
+  // practitioner profile pages (/dentists/dr-<name>/), listed right after Meet the Team
+  const teamDir = path.join(SITE_DIR, 'dentists')
+  const team = fs.existsSync(teamDir) ? fs.readdirSync(teamDir).filter(d => fs.existsSync(path.join(teamDir, d, 'index.html'))).sort() : []
+  statics.splice(3, 0, ...team.map(d => [`/dentists/${d}/`, '0.6', 'monthly']))
   const seo = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'site.json'), 'utf8')).seo || {}
   const rows = statics.filter(([u]) => !(seo[u] && seo[u].noindex)).map(([u, pr, cf]) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod><changefreq>${cf}</changefreq><priority>${pr}</priority></url>`)
   rows.push(`  <url><loc>${SITE}${BLOG_URL}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`)

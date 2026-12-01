@@ -77,8 +77,8 @@ sources,matching,url_redirect_to,header_code,status
 /category/orthodontics/,exact,https://www.footscraydentalstudio.com.au/special-offers/,301,active
 /category/oral-surgery/,exact,https://www.footscraydentalstudio.com.au/services/restorative/dental-implants/,301,active
 /category/holistic-dentistry/,exact,https://www.footscraydentalstudio.com.au/services/general-preventive/,301,active
-/dentists/dr-duy/,exact,https://www.footscraydentalstudio.com.au/meet-the-team/,301,active
-/dentists/dr-zainab/,exact,https://www.footscraydentalstudio.com.au/meet-the-team/,301,active
+/dentists/dr-duy/,exact,https://www.footscraydentalstudio.com.au/dentists/dr-duy/,301,active
+/dentists/dr-zainab/,exact,https://www.footscraydentalstudio.com.au/dentists/dr-zainab/,301,active
 /dentists/dr-alan-hwang/,exact,https://www.footscraydentalstudio.com.au/meet-the-team/,301,active
 /dentists/dr-manish-sethi/,exact,https://www.footscraydentalstudio.com.au/meet-the-team/,301,active
 /practice-manager/melinda-luff/,exact,https://www.footscraydentalstudio.com.au/meet-the-team/,301,active

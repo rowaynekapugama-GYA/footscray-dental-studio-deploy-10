@@ -146,9 +146,30 @@ def _mega_col(title, url, subs, img_key):
   <ul>{lis}</ul>
 </div>'''
 
+def _team_menu(active):
+    """Meet the Team dropdown: each practitioner (photo, name, role) linking to their own page,
+    then the whole-team page. Built from build/team.py, the same list as the pages."""
+    from team import TEAM_FEATURED, profile_url
+    items = []
+    for doc in TEAM_FEATURED:
+        url = profile_url(doc)
+        cur = ' aria-current="page"' if active == url else ""
+        img = doc.get("photo") or f'/assets/img/team-{doc["slug"]}.jpg'
+        items.append(f'<li><a class="team-menu-link" href="{url}"{cur}>'
+                     f'<span class="team-menu-img" aria-hidden="true"><span>{doc["init"]}</span>'
+                     f'<img src="{img}" alt="" loading="lazy" onerror="this.remove()"></span>'
+                     f'<span class="team-menu-text"><span class="team-menu-name">{doc["name"]}</span>'
+                     f'<span class="team-menu-role">Dentist</span></span></a></li>')
+    all_cur = ' aria-current="page"' if active == "/meet-the-team/" else ""
+    return f'''<div class="mega mega--team" id="team-menu">
+  <ul class="team-menu">{"".join(items)}</ul>
+  <a class="team-menu-all" href="/meet-the-team/"{all_cur}>Meet the whole team</a>
+</div>'''
+
 def header_v2(active=""):
     def cur(path):
         return ' aria-current="page"' if active == path else ""
+    team_active = active == "/meet-the-team/" or active.startswith("/dentists/")
     mega = f'''<div class="mega" id="services-mega">
   {_mega_col("General &amp; Preventive", "/services/general-preventive/", GP_SUBS, "general")}
   {_mega_col("Cosmetic", "/services/cosmetic/", COS_SUBS, "cosmetic")}
@@ -173,7 +194,10 @@ def header_v2(active=""):
       <ul>
         <li><a class="nav-link" href="/"{cur("/")}>Home</a></li>
         <li><a class="nav-link" href="/about/"{cur("/about/")}>About</a></li>
-        <li><a class="nav-link" href="/meet-the-team/"{cur("/meet-the-team/")}>Meet the Team</a></li>
+        <li class="has-mega has-mega--team">
+          <button class="nav-link{' is-current' if team_active else ''}" type="button" aria-expanded="false" aria-controls="team-menu">Meet the Team {ICONS["caret"]}</button>
+          {_team_menu(active)}
+        </li>
         <li class="has-mega">
           <button class="nav-link" type="button" aria-expanded="false" aria-controls="services-mega">Services {ICONS["caret"]}</button>
           {mega}
@@ -339,14 +363,14 @@ def booking_section(heading="Book an Appointment",
 </section>
 '''
 
-def faq_section_v2(sec, bg="section--white", eyebrow_txt="Good to know", cms_key=None):
+def faq_section_v2(sec, bg="section--white", eyebrow_txt="Good to know", cms_key=None, heading="Frequently Asked Questions"):
     if not sec:
         return ""
     return f'''<section class="section {bg}" aria-labelledby="faq-heading">
   <div class="container--narrow">
     <div class="section-head section-head--center reveal">
       <span class="eyebrow">{eyebrow_txt}</span>
-      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <h2 id="faq-heading">{heading}</h2>
     </div>
     <div class="reveal">{render_faq(sec, cms_key)}</div>
   </div>

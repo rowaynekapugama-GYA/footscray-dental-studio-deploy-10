@@ -1802,28 +1802,32 @@
   },
   "team": [
     {
-      "bio": "<p>With more than 16 years in general dentistry, Dr. Adeela has built her career around a simple idea: every patient deserves to feel comfortable, understood, and genuinely cared for. Patients quickly notice her warm, welcoming manner and the relaxed atmosphere she creates for people of all ages. Whether she’s handling a routine check-up or a more involved procedure, she stays present throughout, focused on keeping the experience as pain-free and stress-free as possible.</p><p>Dr. Adeela earned her Bachelor of Dental Surgery from Baqai Medical University, where alongside her academic achievements, she took on mentoring roles with senior dental students — an early sign of the passion for teaching and knowledge-sharing that’s stayed with her ever since. She has gone on to work alongside respected dental surgeons in Australia and abroad, building particular expertise in root canal therapy, wisdom teeth removal, orthodontics, dental implants, veneers, crowns and bridges, and full smile makeovers.</p><p>Her pursuit of the latest training and certifications isn’t just professional — it’s personal. Dr. Adeela is recognised by three global regulatory authorities, though what patients tend to remember most is her kindness and how closely she listens.</p><p>As a mother herself, she brings a natural, nurturing touch to treating children, understanding the anxieties young patients can have and working to turn each visit into a positive — even enjoyable — experience. That same warmth extends to how she connects with parents, reflecting her belief that every patient should be treated like family.</p><p>Speaking English, Urdu, Hindi, and Punjabi fluently, with working proficiency in Arabic, Dr. Adeela is able to make a wide range of patients feel seen, heard, and at ease.</p><p>For her patients, Dr. Adeela Younis is more than a dentist — she’s a trusted partner in their family’s dental health, guided by a gentle hand and a caring heart.</p>",
+      "bio": "<p>Dr Adeela Younis is a general and cosmetic dentist who also sees patients at Footscray Dental Studio in Footscray, bringing more than 19 years of experience in general dentistry. She graduated with a Bachelor of Dental Surgery (BDS) in 2007 and later gained her Australian Dental Council (ADC) certification, and has continued to build her skills through ongoing study and years of hands-on practice.</p><p>Dr Adeela's approach is calm, gentle and personalised. She wants every patient to feel comfortable, listened to and well informed, whether they are attending for a routine check-up, an urgent toothache or a larger treatment plan. She has worked alongside dental professionals in both Australia and overseas, and keeps up to date with current developments so that the options she discusses reflect contemporary, evidence-informed practice.</p><p>As a mother, Dr Adeela understands how daunting a dental visit can feel for children, and children's dentistry is one of her areas of interest. She takes her time with younger patients, helping them feel at ease and build positive experiences from an early age.</p><p>She speaks English, Urdu, Hindi and Punjabi, which helps her talk with patients and families from many backgrounds in the language they are most comfortable with.</p><p>For Dr Adeela, good dentistry is about relationships as much as treatment. She enjoys caring for individuals and families over the long term, and welcomes new patients at Footscray Dental Studio.</p>",
       "name": "Dr Adeela Younis",
       "role": "Dentist",
-      "photo": "https://i.imgur.com/RfRurFT.jpeg"
+      "photo": "https://i.imgur.com/RfRurFT.jpeg",
+      "profile": "/dentists/dr-adeela/"
     },
     {
-      "bio": "<p>With clinical experience spanning both Australia and overseas, Dr. Zahid is a general dentist known for her caring, gentle touch. She works to make every appointment — for patients of any age — as relaxed and stress-free as possible. Her approach centres on high-quality, patient-first care, balancing preventive dentistry with more advanced restorative techniques when needed.</p><p>Patient education is a core part of how Dr. Zahid practises; she believes informed patients are better equipped to keep their smiles healthy for life. Building genuine, long-term relationships matters to her too — she’s found that patients who feel truly known tend to see better outcomes and greater overall wellbeing.</p><p>Dr. Zahid keeps her skills sharp through regular professional development, making sure she’s up to date with the latest techniques and technology in modern dentistry.</p><p>Outside the clinic, she loves to travel, explore new cultures, and try local cuisines wherever she goes. That curiosity and openness carry over into her work, adding warmth to how she connects with her patients.</p>",
-      "name": "Dr. Zainab Zahid",
+      "bio": "<p>Dr Zainab Zahid is a general dentist who also treats patients at Footscray Dental Studio in Footscray. She holds a Bachelor of Dental Surgery (BDS) from Pakistan and is certified by the Australian Dental Council (ADC), and has more than two years of clinical experience in general dentistry.</p><p>Dr Zainab's interests include preventive care, restorative dentistry, children's dentistry and tooth extractions. She believes good dental care starts with clear communication, so she takes time to explain what she finds and what your options are, and aims to keep every visit gentle and comfortable.</p><p>She keeps learning through continuing education, including both online and hands-on courses, so that her general dentistry skills keep developing.</p><p>Away from the practice, Dr Zainab loves to travel, enjoys discovering different cultures through their food, and likes spending time with family and friends.</p>",
+      "name": "Dr Zainab Zahid",
       "role": "Dentist",
-      "photo": "https://i.imgur.com/d5mE2Hw.jpeg"
+      "photo": "https://i.imgur.com/d5mE2Hw.jpeg",
+      "profile": "/dentists/dr-zainab/"
     },
     {
-      "bio": "<p>Dr. Nikhat trained as a dentist in India before relocating to Australia to build her career, where she now focuses on delivering dental care centred around each patient’s individual needs.</p><p>Her clinical interests lie in preventive, restorative, and general dentistry, with particular emphasis on supporting patients toward lasting oral health. Rather than applying a one-size-fits-all approach, she customises treatment plans to suit each patient, and stays current with evidence-based techniques through continual learning in her field.</p><p>Patients often describe Dr. Nikhat’s manner as gentle and caring. She puts thought into making her practice feel warm and unintimidating, and places real value on the relationships she builds with the people she treats — aiming for every visit to be a comfortable, positive one.</p><p>Dr. Nikhat speaks English, Hindi, Urdu, Arabic, and Telugu, which allows her to connect with patients from a wide range of cultural backgrounds. She’s particularly focused on making dental care easy to understand and accessible to everyone who walks through the door.</p><p>When she’s not at the practice, Dr. Nikhat enjoys interior design, travel, and hosting gatherings with family and friends — she loves turning spaces into welcoming environments and bringing people together for memorable occasions.</p>",
-      "name": "Dr. Nikhat H. Syeda",
+      "bio": "<p>Dr Nikhat Hashmi Syeda is a general dentist who also treats patients at Footscray Dental Studio in Footscray. She completed her Bachelor of Dental Surgery (BDS) in India and is certified by the Australian Dental Council (ADC) in Melbourne, which means she has met the standards required to register and practise dentistry in Australia.</p><p>Dr Nikhat's interests are restorative, rehabilitative and aesthetic dentistry. She aims to give every patient careful, comfortable treatment, and she is continuing her professional development by undertaking a Postgraduate Diploma in Advanced Restorative and Aesthetic Dentistry, which is currently in progress.</p>",
+      "name": "Dr Nikhat Hashmi Syeda",
       "role": "Dentist",
-      "photo": "https://i.imgur.com/4T1lHiu.jpeg"
+      "photo": "https://i.imgur.com/4T1lHiu.jpeg",
+      "profile": "/dentists/dr-nikhat/"
     },
     {
       "bio": "<p>Dr Duy Doan is a general dentist at Footscray Dental Studio in Footscray. He graduated from the University of Sydney in 2024 with a Doctor of Dental Medicine (DMD) and has been working as a dentist ever since. He has a particular interest in periodontal (gum) care and dental implants, and enjoys the variety of treatments he can provide as a general dentist.</p><p>Dr Duy's approach to patient care is built on the belief that everyone has to start somewhere. Whether you have been neglecting your dental care or have been looking after your oral health very well, nobody should feel ashamed of information they lack or of the efforts they have made to improve their own health.</p><p>He chose dentistry because he was passionate about biology and physiology during his studies and wanted to work in a hands-on field where he could put those interests to use and keep learning.</p><p>On his days off, Dr Duy enjoys going to the movies and making memories with close friends and loved ones.</p><p><strong>Qualifications:</strong> Doctor of Dental Medicine (DMD), University of Sydney, 2024. AHPRA registered dentist (general registration), DEN0002924124.</p>",
       "name": "Dr Duy Doan",
       "role": "Dentist",
-      "photo": "/assets/img/team-duy.webp"
+      "photo": "/assets/img/team-duy.webp",
+      "profile": "/dentists/dr-duy/"
     }
   ],
   "about": {
@@ -2009,6 +2013,8 @@
     "intro_heading": "Before You Book"
   },
   "_fixes": [
-    "add-dr-duy-doan-2026-12-01"
+    "add-dr-duy-doan-2026-12-01",
+    "team-profile-links-2026-12-01",
+    "team-new-bios-2026-12-01"
   ]
 }

@@ -13,6 +13,7 @@ from glow import (
     head_v2, header_v2, footer_v2, booking_section, faq_section_v2, MEGA_IMGS,
 )
 from utility import PRIVACY_BODY, TERMS_BODY, FLAG
+from team import TEAM_FEATURED, profile_url
 
 U = "https://images.unsplash.com/"
 def stock(pid, w=1600, h=None, q=70):
@@ -673,47 +674,7 @@ def emergency_page():
     write_page(url, "".join(html))
 
 # ================================================================ about
-# Featured practitioners — client-supplied photos live at /assets/img/team-<slug>.jpg
-# (initial-tile fallback shows until the headshot file is added). Bios: the client's
-# supplied bio text goes in `bio` verbatim; None renders a for-review placeholder.
-TEAM_FEATURED = [
-    {"name": "Dr Adeela Younis", "slug": "adeela", "init": "A",
-     "photo": "https://i.imgur.com/RfRurFT.jpeg", "bio": [
-        "With more than 16 years in general dentistry, Dr. Adeela has built her career around a simple idea: every patient deserves to feel comfortable, understood, and genuinely cared for. Patients quickly notice her warm, welcoming manner and the relaxed atmosphere she creates for people of all ages. Whether she’s handling a routine check-up or a more involved procedure, she stays present throughout, focused on keeping the experience as pain-free and stress-free as possible.",
-        "Dr. Adeela earned her Bachelor of Dental Surgery from Baqai Medical University, where alongside her academic achievements, she took on mentoring roles with senior dental students — an early sign of the passion for teaching and knowledge-sharing that’s stayed with her ever since. She has gone on to work alongside respected dental surgeons in Australia and abroad, building particular expertise in root canal therapy, wisdom teeth removal, orthodontics, dental implants, veneers, crowns and bridges, and full smile makeovers.",
-        "Her pursuit of the latest training and certifications isn’t just professional — it’s personal. Dr. Adeela is recognised by three global regulatory authorities, though what patients tend to remember most is her kindness and how closely she listens.",
-        "As a mother herself, she brings a natural, nurturing touch to treating children, understanding the anxieties young patients can have and working to turn each visit into a positive — even enjoyable — experience. That same warmth extends to how she connects with parents, reflecting her belief that every patient should be treated like family.",
-        "Speaking English, Urdu, Hindi, and Punjabi fluently, with working proficiency in Arabic, Dr. Adeela is able to make a wide range of patients feel seen, heard, and at ease.",
-        "For her patients, Dr. Adeela Younis is more than a dentist — she’s a trusted partner in their family’s dental health, guided by a gentle hand and a caring heart.",
-    ]},
-    {"name": "Dr. Zainab Zahid", "slug": "zainab", "init": "Z",
-     "photo": "https://i.imgur.com/d5mE2Hw.jpeg", "bio": [
-        "With clinical experience spanning both Australia and overseas, Dr. Zahid is a general dentist known for her caring, gentle touch. She works to make every appointment — for patients of any age — as relaxed and stress-free as possible. Her approach centres on high-quality, patient-first care, balancing preventive dentistry with more advanced restorative techniques when needed.",
-        "Patient education is a core part of how Dr. Zahid practises; she believes informed patients are better equipped to keep their smiles healthy for life. Building genuine, long-term relationships matters to her too — she’s found that patients who feel truly known tend to see better outcomes and greater overall wellbeing.",
-        "Dr. Zahid keeps her skills sharp through regular professional development, making sure she’s up to date with the latest techniques and technology in modern dentistry.",
-        "Outside the clinic, she loves to travel, explore new cultures, and try local cuisines wherever she goes. That curiosity and openness carry over into her work, adding warmth to how she connects with her patients.",
-    ]},
-    {"name": "Dr. Nikhat H. Syeda", "slug": "nikhat", "init": "N",
-     "photo": "https://i.imgur.com/4T1lHiu.jpeg", "bio": [
-        "Dr. Nikhat trained as a dentist in India before relocating to Australia to build her career, where she now focuses on delivering dental care centred around each patient’s individual needs.",
-        "Her clinical interests lie in preventive, restorative, and general dentistry, with particular emphasis on supporting patients toward lasting oral health. Rather than applying a one-size-fits-all approach, she customises treatment plans to suit each patient, and stays current with evidence-based techniques through continual learning in her field.",
-        "Patients often describe Dr. Nikhat’s manner as gentle and caring. She puts thought into making her practice feel warm and unintimidating, and places real value on the relationships she builds with the people she treats — aiming for every visit to be a comfortable, positive one.",
-        "Dr. Nikhat speaks English, Hindi, Urdu, Arabic, and Telugu, which allows her to connect with patients from a wide range of cultural backgrounds. She’s particularly focused on making dental care easy to understand and accessible to everyone who walks through the door.",
-        "When she’s not at the practice, Dr. Nikhat enjoys interior design, travel, and hosting gatherings with family and friends — she loves turning spaces into welcoming environments and bringing people together for memorable occasions.",
-    ]},
-    # Added 1 Dec 2026 from "Dr Duy Doan Website Content" (the "Meet Dr Duy" text verbatim)
-    # and his supplied headshot (cropped and compressed to /assets/img/team-duy.webp).
-    {"name": "Dr Duy Doan", "slug": "duy", "init": "D",
-     "photo": "/assets/img/team-duy.webp", "bio": [
-        "Dr Duy Doan is a general dentist at Footscray Dental Studio in Footscray. He graduated from the University of Sydney in 2024 with a Doctor of Dental Medicine (DMD) and has been working as a dentist ever since. He has a particular interest in periodontal (gum) care and dental implants, and enjoys the variety of treatments he can provide as a general dentist.",
-        "Dr Duy's approach to patient care is built on the belief that everyone has to start somewhere. Whether you have been neglecting your dental care or have been looking after your oral health very well, nobody should feel ashamed of information they lack or of the efforts they have made to improve their own health.",
-        "He chose dentistry because he was passionate about biology and physiology during his studies and wanted to work in a hands-on field where he could put those interests to use and keep learning.",
-        "On his days off, Dr Duy enjoys going to the movies and making memories with close friends and loved ones.",
-        "**Qualifications:** Doctor of Dental Medicine (DMD), University of Sydney, 2024. AHPRA registered dentist (general registration), DEN0002924124.",
-    ]},
-]
-# Dr Alan and Dr Abu Baker removed from the page at the client's request pending their
-# photos and details; re-add them to TEAM_FEATURED when those come through.
+# Practitioner list: build/team.py (shared with the header menu).
 
 def about_page():
     meta, sections = parse_copy("02-about-us-page-copy.md")
@@ -834,7 +795,8 @@ def meet_the_team_page():
         photo = (f'<div class="split-photo avatar-photo team-photo"><span class="init" data-cms="initial">{doc["init"]}</span>'
                  f'<img src="{src}" alt="{doc["name"]}" loading="lazy" onerror="this.remove()" data-cms-attr="src:photo,alt:name"></div>')
         body = (f'<div><span class="role" data-cms="role">Dentist</span><h2 class="team-name" data-cms="name">{doc["name"]}</h2>'
-                f'<div class="team-bio" data-cms="bio">{bio_html}</div></div>')
+                f'<div class="team-bio" data-cms="bio">{bio_html}</div>'
+                f'<a class="btn btn--outline team-profile-link" href="{profile_url(doc)}" data-cms-attr="href:profile" data-cms-hide-if-empty>View full profile</a></div>')
         rev = " split--rev" if i % 2 else ""
         features.append(f'<div class="split{rev} team-feature reveal">{photo}{body}</div>')
 
@@ -847,6 +809,140 @@ def meet_the_team_page():
 ''')
     html.append(booking_section())
     html.append("</main>")
+    html.append(footer_v2())
+    write_page(url, "".join(html))
+
+# ================================================================ practitioner profiles
+PROFILE_COPY = {   # full profile copy docs (build/copy/)
+    "duy": "27-dr-duy-doan-profile-copy.md", "adeela": "28-dr-adeela-younis-profile-copy.md",
+    "zainab": "29-dr-zainab-zahid-profile-copy.md", "nikhat": "30-dr-nikhat-syeda-profile-copy.md",
+}
+
+def _person_schema(doc, url, img, description):
+    import json
+    data = {"@context": "https://schema.org", "@type": "Person", "name": doc["name"],
+            "jobTitle": "Dentist", "url": f"https://www.footscraydentalstudio.com.au{url}",
+            "image": img if img.startswith("http") else f"https://www.footscraydentalstudio.com.au{img}",
+            "description": description,
+            "worksFor": {"@id": "https://www.footscraydentalstudio.com.au/#practice"}}
+    if doc["slug"] == "duy":
+        data["alumniOf"] = {"@type": "CollegeOrUniversity", "name": "University of Sydney"}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+
+def _blocks_html(blocks, two_col=False):
+    out = []
+    for btype, payload in blocks:
+        if btype == "p":
+            out.append(f"<p>{md_inline(payload)}</p>")
+        elif btype == "ul":
+            out.append(render_checklist(payload, two_col=two_col))
+        elif btype == "note":
+            out.append(f'<p class="small-note">{md_inline(payload)}</p>')
+    return "".join(out)
+
+def _profile_card(sec):
+    k = sec_key()
+    return (f'<article class="profile-card"><h2 class="profile-card-title" data-cms="{k}.heading">{sec["heading"]}</h2>'
+            f'<div data-cms="{k}.body" data-cms-opts="list:1col">{_blocks_html(sec["blocks"])}</div></article>')
+
+def _other_team(doc, bg="section--off"):
+    cards = []
+    for d in TEAM_FEATURED:
+        if d is doc:
+            continue
+        img = d.get("photo") or f'/assets/img/team-{d["slug"]}.jpg'
+        cards.append(f'''<a class="profile-peer" href="{profile_url(d)}">
+  <span class="profile-peer-img avatar-photo"><span class="init">{d["init"]}</span><img src="{img}" alt="" loading="lazy" onerror="this.remove()"></span>
+  <span class="profile-peer-name">{d["name"]}</span><span class="profile-peer-role">Dentist</span>
+</a>''')
+    return f'''<section class="section {bg}" aria-labelledby="other-team">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow">Meet the team</span>
+      <h2 id="other-team">Our Other Dentists</h2>
+    </div>
+    <div class="profile-peers reveal-stagger">{"".join(cards)}</div>
+    <p class="center reveal" style="margin-top:2rem"><a class="btn btn--outline" href="/meet-the-team/">Meet the whole team</a></p>
+  </div>
+</section>
+'''
+
+def profile_page(doc):
+    """One page per practitioner at /dentists/dr-<slug>/. Uses the full profile copy doc where
+    one was supplied (PROFILE_COPY); otherwise the practitioner's Meet the Team bio, verbatim.
+    Every heading and body is editable in the dashboard (pages.<slug>.*)."""
+    url = profile_url(doc)
+    slug = url.rstrip("/").split("/")[-1]
+    PAGE_IMG.setdefault(slug, PAGE_IMG["meet-the-team"])
+    PAGE_IMG_OVERRIDES.setdefault(slug, {"hero": PAGE_IMG_OVERRIDES["meet-the-team"]["hero"]})
+    begin_page(slug)
+    img = doc.get("photo") or f'/assets/img/team-{doc["slug"]}.jpg'
+    fname = PROFILE_COPY.get(doc["slug"])
+    if fname:
+        meta, sections = parse_copy(fname)
+        title, desc, h1 = meta["title"], meta["desc"], meta["h1"]
+        lede = get_section(sections, "__lede__")
+        sub = next((p for t, p in lede["blocks"] if t == "p"), "") if lede else ""
+        meet = next(x for x in sections if x["heading"].startswith("Meet "))
+        rest = [x for x in sections if x["heading"] not in ("__intro__", "__lede__", meet["heading"])]
+    else:
+        title = f'{doc["name"]} | Dentist in Footscray | Footscray Dental Studio'
+        desc = (f'Meet {doc["name"]}, a dentist at Footscray Dental Studio, 289 Barkly St, Footscray. '
+                f'Book online or call (03) 7044 7722.')
+        h1, sub = doc["name"], "Dentist at Footscray Dental Studio, Footscray"
+        meet = {"heading": f'Meet {doc["name"]}', "blocks": [("p", p) for p in doc["bio"]]}
+        rest = []
+
+    html = [head_v2(title, desc, url), header_v2(active=url)]
+    html.append(inner_hero(slug, "Meet the team", h1,
+                           f'<p class="hero-sub">{md_inline(sub)}</p>' if sub else "",
+                           render_cta_row([("Book an Appointment", None), ("Meet the Team", "/meet-the-team/")],
+                                          style_map=hero_cta_style, large=True),
+                           [("Home", "/"), ("Meet the Team", "/meet-the-team/"), (doc["name"], url)]))
+
+    # Meet section: photo + bio
+    k = sec_key()
+    html.append(f'''<section class="section section--white" aria-labelledby="meet-heading">
+  <div class="container split team-feature profile-intro reveal">
+    <div class="split-photo avatar-photo team-photo"><span class="init">{doc["init"]}</span><img src="{img}" alt="{doc["name"]}" loading="lazy" onerror="this.remove()" data-cms-attr="src:{k}.image"></div>
+    <div>
+      <span class="role">Dentist</span>
+      <h2 class="team-name" id="meet-heading" data-cms="{k}.heading">{meet["heading"]}</h2>
+      <div class="team-bio" data-cms="{k}.body">{_blocks_html(meet["blocks"])}</div>
+    </div>
+  </div>
+</section>
+''')
+
+    # Sections between the white "Meet" block and the grey booking section alternate grey and
+    # white. With an odd number of them, the first one is white too: its cards are grey, so the
+    # two still read as separate blocks, and the strip above the booking form ends on white.
+    by = {x["heading"]: x for x in rest}
+    faq = next((x for x in rest if "FAQ" in x["heading"]), None)
+    pairs = [(a, b) for a, b in [("Qualifications & Registration", "Professional Background"),
+                                 ("Services & Treatments", "Areas of Special Interest")] if a in by and b in by]
+    used = {h for pair in pairs for h in pair}
+    prose = [x for x in rest if x["heading"] not in used and x is not faq]
+    total = len(pairs) + len(prose) + (1 if faq else 0) + 1          # + "Our Other Dentists"
+    bgs = ["section--off", "section--white"]
+    pos = [0 if total % 2 == 0 else 1]
+    def next_bg():
+        bg = bgs[pos[0] % 2]
+        pos[0] += 1
+        return bg
+    for a, b in pairs:
+        html.append(f'''<section class="section {next_bg()}" aria-label="{a} and {b}">
+  <div class="container profile-cards reveal-stagger">{_profile_card(by[a])}{_profile_card(by[b])}</div>
+</section>
+''')
+    for x in prose:
+        html.append(prose_section(x, next_bg()))
+    if faq:
+        html.append(faq_section_v2(faq, bg=next_bg(), cms_key=faq_key(), heading=faq["heading"]))
+    html.append(_other_team(doc, next_bg()))
+    html.append(booking_section())
+    html.append("</main>")
+    html.append(_person_schema(doc, url, img, desc))
     html.append(footer_v2())
     write_page(url, "".join(html))
 
@@ -1135,7 +1231,7 @@ def sitemap_page():
     body = f'''<div class="sitemap-cols">
   <div>
     <h2 style="font-size:1.3rem">Main Pages</h2>
-    <ul>{li("Home", "/")}{li("About Us", "/about/")}{li("Meet the Team", "/meet-the-team/")}{li("Blog", "/blog/")}{li("Book an Appointment", "/patient-info/")}{li("Special Offers", "/special-offers/")}{li("Contact Us", "/contact/")}</ul>
+    <ul>{li("Home", "/")}{li("About Us", "/about/")}<li><a href="/meet-the-team/">Meet the Team</a><ul>{"".join(li(d["name"], profile_url(d)) for d in TEAM_FEATURED)}</ul></li>{li("Blog", "/blog/")}{li("Book an Appointment", "/patient-info/")}{li("Special Offers", "/special-offers/")}{li("Contact Us", "/contact/")}</ul>
     <h2 style="font-size:1.3rem">Legal</h2>
     <ul>{li("Privacy Policy", "/privacy-policy/")}{li("Terms of Use", "/terms/")}</ul>
   </div>
@@ -1245,6 +1341,8 @@ def main():
 
     about_page()
     meet_the_team_page()
+    for doc in TEAM_FEATURED:
+        profile_page(doc)
     offers_page()
     book_page()
     contact_page()

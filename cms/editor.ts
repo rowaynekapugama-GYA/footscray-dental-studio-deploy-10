@@ -57,6 +57,7 @@ export function listPages(): PageInfo[] {
     const { h1 } = headOf(html)
     const group = p === '/' || ['/about/', '/meet-the-team/', '/special-offers/', '/patient-info/', '/contact/'].includes(p) ? 'Main pages'
       : p.startsWith('/services/') ? 'Services'
+      : p.startsWith('/dentists/') ? 'Team'
       : 'Other pages'
     const title = NAMES[p] || h1 || rel
     out.push({ path: p, title, group, file: f })
@@ -164,7 +165,7 @@ export function applyPatch(content: any, patch: any) {
   for (const k of allowed) {
     if (!(k in patch)) continue
     let v = patch[k]
-    if (k === 'team' && Array.isArray(v)) v = v.map((t: any) => ({ name: String(t.name || ''), role: String(t.role || 'Dentist'), photo: String(t.photo || ''), photo_alt: String(t.photo_alt || ''), bio: normalise('team.0.bio', 'html', t.bio || '') }))
+    if (k === 'team' && Array.isArray(v)) v = v.map((t: any) => ({ name: String(t.name || ''), role: String(t.role || 'Dentist'), photo: String(t.photo || ''), photo_alt: String(t.photo_alt || ''), profile: String(t.profile || ''), bio: normalise('team.0.bio', 'html', t.bio || '') }))
     if (k === 'offers' && Array.isArray(v)) v = v.map((o: any) => ({ title: String(o.title || ''), price: String(o.price || ''), note: String(o.note || ''), body: normalise('offers.0.body', 'html', o.body || ''), bullets: String(o.bullets || ''), cta_label: String(o.cta_label || 'Book Now') }))
     if (k === 'hours' && Array.isArray(v)) v = v.map((h: any) => ({ days: String(h.days || ''), time: String(h.time || '') })).filter((h: any) => h.days || h.time)
     content[k] = v

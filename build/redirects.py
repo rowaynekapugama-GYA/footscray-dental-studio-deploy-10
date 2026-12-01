@@ -64,8 +64,8 @@ CATEGORIES = [
 
 # ---- practitioner / member pages (old CPT archives) -------------------------
 PEOPLE = [
-    ("/dentists/dr-duy/", "/meet-the-team/"),
-    ("/dentists/dr-zainab/", "/meet-the-team/"),
+    ("/dentists/dr-duy/", "/dentists/dr-duy/"),
+    ("/dentists/dr-zainab/", "/dentists/dr-zainab/"),
     ("/dentists/dr-alan-hwang/", "/meet-the-team/"),
     ("/dentists/dr-manish-sethi/", "/meet-the-team/"),
     ("/practice-manager/melinda-luff/", "/meet-the-team/"),
