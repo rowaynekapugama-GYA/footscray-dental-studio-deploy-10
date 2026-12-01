@@ -123,7 +123,7 @@ This revision is a complete visual redesign of all 31 pages plus a real-imagery 
 
 ## 3.3.0 (1 December 2026): Dr Duy Doan on Meet the Team
 
-- Client request: Dr Duy Doan added as the fourth practitioner on /meet-the-team/, after Dr Nikhat. Role "Dentist", the "Meet Dr Duy" text from his website content doc word for word, plus one line with his qualification (Doctor of Dental Medicine (DMD), University of Sydney, 2024) and AHPRA general registration.
+- Client request: Dr Duy Doan added as the fourth practitioner on /meet-the-team/, after Dr Nikhat. Role "Dentist", the "Meet Dr Duy" text from his website content doc word for word, plus one line with his qualification (Doctor of Dental Medicine (DMD), University of Sydney, 2024) and AHPRA general registration with his registration number (DEN0002924124, confirmed by the practice).
 - Photo: his supplied headshot, cropped to the team photo shape and saved in the repo as site/assets/img/team-duy.webp (800 x 920, 22 KB). Not hotlinked.
 - Changed in TEAM_FEATURED (build/rollout.py), content/site.json (team), and the regenerated site/meet-the-team/index.html. cms/fixes.ts adds him to the team list saved in the live database on the next build. It runs once only (marked in _fixes), so if the practice later edits or removes him in the dashboard, that change is kept.
-- Left out for now, pending the practice's review notes in the content doc: the services list, suburbs served, "Why patients choose Dr Duy" and the FAQs (they suit a profile page of his own), and his AHPRA number (to be checked on the public register).
+- Left out for now, pending the practice's review notes in the content doc: the services list, suburbs served, "Why patients choose Dr Duy" and the FAQs (they suit a profile page of his own).

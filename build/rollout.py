@@ -709,7 +709,7 @@ TEAM_FEATURED = [
         "Dr Duy's approach to patient care is built on the belief that everyone has to start somewhere. Whether you have been neglecting your dental care or have been looking after your oral health very well, nobody should feel ashamed of information they lack or of the efforts they have made to improve their own health.",
         "He chose dentistry because he was passionate about biology and physiology during his studies and wanted to work in a hands-on field where he could put those interests to use and keep learning.",
         "On his days off, Dr Duy enjoys going to the movies and making memories with close friends and loved ones.",
-        "**Qualifications:** Doctor of Dental Medicine (DMD), University of Sydney, 2024. AHPRA registered dentist (general registration).",
+        "**Qualifications:** Doctor of Dental Medicine (DMD), University of Sydney, 2024. AHPRA registered dentist (general registration), DEN0002924124.",
     ]},
 ]
 # Dr Alan and Dr Abu Baker removed from the page at the client's request pending their
