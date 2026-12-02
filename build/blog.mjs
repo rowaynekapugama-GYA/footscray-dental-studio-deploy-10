@@ -37,8 +37,11 @@ function chrome() {
   const abs = (h) => h.replace(/(href|src)="(\.\.\/)+/g, '$1="/').replace(/(href|src)="([^"]*?)\/index\.html/g, '$1="$2/').replace(/href="\/index\.html"/g, 'href="/"')
   const between = (a, b) => { const i = ref.indexOf(a), j = ref.indexOf(b, i); if (i < 0 || j < 0) throw new Error(`chrome: cannot find ${a}`); return ref.slice(i, j + b.length) }
   const headTop = ref.slice(0, ref.indexOf('<title>'))
-  const headRest = between('<link rel="icon"', '<!-- End Google Tag Manager -->')
-  const bodyTop = between('<body>', '<!-- End Google Tag Manager (noscript) -->\n')
+  // everything from the favicon link to </head>, and from <body> to the skip link, so tracking
+  // tags can sit anywhere in the head (the GTM container moved to the top on 2 Dec 2026)
+  const cut = (a, b) => { const i = ref.indexOf(a), j = ref.indexOf(b, i); if (i < 0 || j < 0) throw new Error(`chrome: cannot find ${a}`); return ref.slice(i, j) }
+  const headRest = cut('<link rel="icon"', '\n</head>')
+  const bodyTop = cut('<body>', '<a class="skip-link"')
   let header = abs(between('<header class="site-header">', '</header>\n'))
   header = header.replace(/ aria-current="page"/g, '').replace('<a class="nav-link" href="/blog/">Blog</a>', '<a class="nav-link" href="/blog/" aria-current="page">Blog</a>')
   const booking = between('<section class="section section--off" id="book"', '</section>\n')

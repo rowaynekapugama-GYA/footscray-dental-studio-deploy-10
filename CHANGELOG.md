@@ -145,3 +145,10 @@ This revision is a complete visual redesign of all 31 pages plus a real-imagery 
 - At the practice's request, "Dr Nikhat Hashmi Syeda" is now "Dr Nikhat Syeda" everywhere: the menu, Meet the Team, her profile page (heading, bio, page title and description), the other dentists' pages and the Sitemap page. Changed in build/team.py, build/copy/30-dr-nikhat-syeda-profile-copy.md and content/site.json; cms/fixes.ts swaps the name in the live database on the next build.
 - AHPRA registration numbers supplied by the practice and added to the Qualifications & Registration lists: Dr Zainab DEN0002877145, Dr Nikhat DEN0004074947 (build/copy/29 and 30). All four profiles now show one.
 - Also confirmed by the practice, no change needed: Dr Adeela is an Invisalign provider, each dentist's listed treatments are correct, and the Glenroy Smiles Dental details stay.
+
+## 3.4.2 (2 December 2026): new Google Tag Manager container, Search Console
+
+- Google Tag Manager: container GTM-5JVVPR8Z replaces GTM-MTVSMPG7 on every page, installed immediately after <head> exactly as Google's install screen supplied it (Google's newer "Google tag" form, which has no noscript part, so the old noscript iframe after <body> is gone). The client's Google Ads tag (AW-18516198136) stays, straight after it. GTM_ID / GTM_HEAD in build/glow.py.
+- Google Search Console: the site-verification meta tag is in the <head> of every page, homepage included (GSC_META in build/glow.py).
+- build/blog.mjs copies the head and body start from a generated page by position (favicon link to </head>, <body> to the skip link) instead of looking for the old GTM end comments, so tracking tags can move without breaking the blog build.
+- Checked on all 72 pages: the container is first in <head> and loads once, the Ads tag and verification tag are present once, GTM-MTVSMPG7 appears nowhere, and nothing outside <head> changed. The dashboard preview still strips both Google tags (cms/editor.ts matches the same comments).

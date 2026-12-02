@@ -76,18 +76,22 @@ BUSINESS_SCHEMA = (
     "</script>"
 )
 
-# Google Tag Manager container. Added by GYA to the live homepage on 23 Sep 2026; the
-# generator now puts it on every page so it survives rebuilds and admin publishes.
-GTM_ID = "GTM-MTVSMPG7"
-GTM_HEAD = (f"<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':"
-            f"new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';"
-            f"j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})"
-            f"(window,document,'script','dataLayer','{GTM_ID}');</script>\n<!-- End Google Tag Manager -->")
-GTM_BODY = (f'<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" '
-            f'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->')
+# Google Tag Manager container GTM-5JVVPR8Z (2 Dec 2026), replacing GTM-MTVSMPG7. Installed on
+# every page immediately after <head>, as Google's install screen supplied it (Google's newer
+# "Google tag" form of the container snippet, which has no noscript part). The comments around
+# it let the dashboard preview strip it, as it did the old container.
+GTM_ID = "GTM-5JVVPR8Z"
+GTM_HEAD = ("<!-- Google Tag Manager -->\n"
+            f'<script async src="https://www.googletagmanager.com/gtm.js?id={GTM_ID}"></script>\n'
+            "<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n"
+            "  gtag('js', new Date());\n</script>\n<!-- End Google Tag Manager -->")
+GTM_BODY = ""
+
+# Google Search Console ownership check (2 Dec 2026), in the <head> of every page.
+GSC_META = '<meta name="google-site-verification" content="-3G4sSBKIdltwncvfjS4qRVH5iNgIGw3I5OXeHuNXr4" />'
 
 # Google Ads tag (gtag.js). Requested by the client on 20 Oct 2026, placed first inside
-# <head> on every page exactly as supplied. Sits alongside the GTM container above.
+# <head> on every page exactly as supplied (straight after the GTM container since 2 Dec 2026).
 ADS_ID = "AW-18516198136"
 ADS_HEAD = (f'<!-- Google tag (gtag.js) -->\n<script async src="https://www.googletagmanager.com/gtag/js?id={ADS_ID}"></script>\n'
             "<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n"
@@ -98,9 +102,11 @@ def head_v2(title, desc, url):
     return f'''<!DOCTYPE html>
 <html lang="en-AU">
 <head>
+{GTM_HEAD}
 {ADS_HEAD}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{GSC_META}
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="https://www.footscraydentalstudio.com.au{url}">
@@ -115,10 +121,8 @@ def head_v2(title, desc, url):
 <link rel="stylesheet" href="/assets/css/styles.css">
 <script src="/assets/js/main.js" defer></script>
 {BUSINESS_SCHEMA}
-{GTM_HEAD}
 </head>
 <body>
-{GTM_BODY}
 <a class="skip-link" href="#main">Skip to main content</a>
 '''
 
