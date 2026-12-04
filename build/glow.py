@@ -76,15 +76,19 @@ BUSINESS_SCHEMA = (
     "</script>"
 )
 
-# Google Tag Manager container GTM-5JVVPR8Z (2 Dec 2026), replacing GTM-MTVSMPG7. Installed on
-# every page immediately after <head>, as Google's install screen supplied it (Google's newer
-# "Google tag" form of the container snippet, which has no noscript part). The comments around
-# it let the dashboard preview strip it, as it did the old container.
-GTM_ID = "GTM-5JVVPR8Z"
-GTM_HEAD = ("<!-- Google Tag Manager -->\n"
-            f'<script async src="https://www.googletagmanager.com/gtm.js?id={GTM_ID}"></script>\n'
+# Google Tag Manager: two containers, both on every page immediately after <head>, each in the
+# short "Google tag" form exactly as Google's install screen supplied it (no noscript part).
+#   GTM-5JVVPR8Z  supplied 2 Dec 2026
+#   GTM-MTVSMPG7  Footscray's original container (on the site 23 Sep to 2 Dec 2026), put back
+#                 alongside on 4 Dec 2026 at the team's request
+# One pair of comments wraps both so the dashboard preview strips them in one go (cms/editor.ts).
+GTM_IDS = ["GTM-5JVVPR8Z", "GTM-MTVSMPG7"]
+GTM_ID = GTM_IDS[0]
+def _gtm_snippet(gtm_id):
+    return (f'<script async src="https://www.googletagmanager.com/gtm.js?id={gtm_id}"></script>\n'
             "<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n"
-            "  gtag('js', new Date());\n</script>\n<!-- End Google Tag Manager -->")
+            "  gtag('js', new Date());\n</script>")
+GTM_HEAD = "<!-- Google Tag Manager -->\n" + "\n".join(_gtm_snippet(i) for i in GTM_IDS) + "\n<!-- End Google Tag Manager -->"
 GTM_BODY = ""
 
 # Google Search Console ownership check (2 Dec 2026), in the <head> of every page.

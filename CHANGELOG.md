@@ -152,3 +152,9 @@ This revision is a complete visual redesign of all 31 pages plus a real-imagery 
 - Google Search Console: the site-verification meta tag is in the <head> of every page, homepage included (GSC_META in build/glow.py).
 - build/blog.mjs copies the head and body start from a generated page by position (favicon link to </head>, <body> to the skip link) instead of looking for the old GTM end comments, so tracking tags can move without breaking the blog build.
 - Checked on all 72 pages: the container is first in <head> and loads once, the Ads tag and verification tag are present once, GTM-MTVSMPG7 appears nowhere, and nothing outside <head> changed. The dashboard preview still strips both Google tags (cms/editor.ts matches the same comments).
+
+## 3.4.3 (4 December 2026): GTM-MTVSMPG7 back, alongside GTM-5JVVPR8Z
+
+- The GYA team reported Footscray's Google Tag Manager container GTM-MTVSMPG7 missing from the site (3.4.2 had replaced it with GTM-5JVVPR8Z). Rowayne chose to run both, so every page now loads GTM-5JVVPR8Z and GTM-MTVSMPG7, each in the short snippet exactly as supplied, immediately after <head>, followed by the Google Ads tag AW-18516198136 and, further down the head, the Search Console verification tag. GTM_IDS in build/glow.py.
+- Checked on all 72 pages: each container loads once, first in <head>; nothing outside <head> changed; the dashboard preview still strips all Google tags.
+- Watch for double counting: if both containers (or a container and the direct Ads tag) fire the same GA4 or Google Ads tags, visits and conversions count twice.
