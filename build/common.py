@@ -628,15 +628,22 @@ def relativize_assets(html, url):
     return re.sub(r'(href|src)="(/(?:assets/|favicon\.svg)[^"]*)"', repl, html)
 
 
-def write_page(url, html, clean_urls=False):
-    """clean_urls=True keeps internal page links as clean root-relative trailing-slash
-    URLs (no /index.html), while still making asset paths relative so the page previews
-    correctly from disk. Used for blog pages, where crawlable clean URLs matter for SEO."""
+def write_page(url, html, clean_urls=True):
+    """Every page keeps its internal page links as clean root-relative trailing-slash URLs
+    (no /index.html; the old /x/index.html addresses 301 to them in middleware.ts), with
+    asset paths made relative as before. The 404 page is served at whatever address was
+    missing, so it keeps root-relative paths throughout. clean_urls=False restores the old
+    relative index.html links, for opening the pages straight from disk."""
     if url == "/404/":
         path = OUT / "404.html"
     else:
         path = OUT / url.strip("/") / "index.html" if url != "/" else OUT / "index.html"
     path.parent.mkdir(parents=True, exist_ok=True)
-    out = relativize_assets(html, url) if clean_urls else relativize(html, url)
+    if not clean_urls:
+        out = relativize(html, url)
+    elif url == "/404/":
+        out = html
+    else:
+        out = relativize_assets(html, url)
     path.write_text(out, encoding="utf-8")
     print("wrote", path.relative_to(OUT))
