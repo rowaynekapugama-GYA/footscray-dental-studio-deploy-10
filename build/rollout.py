@@ -155,13 +155,16 @@ def crumbs_inline(trail):
             items.append(f'<li><a href="{url}">{label}</a></li>')
     return f'<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{"".join(items)}</ol></nav>'
 
-def inner_hero(slug, eyebrow, h1, lede_html, cta_html="", trail=None, extra=""):
+def inner_hero(slug, eyebrow, h1, lede_html, cta_html="", trail=None, extra="", hero_position=None):
+    """hero_position: optional CSS object-position for this page's hero photo (e.g. "80% 50%"),
+    for a photo whose subject sits off-centre; None leaves the stylesheet's centred default."""
     key, alt = PAGE_IMG.get(slug, ("clinic-chair", "Modern dental clinic"))
     crumbs = crumbs_inline(trail) if trail else ""
+    pos = f' style="object-position:{hero_position}"' if hero_position else ""
     # Admin panel hooks: the first hero paragraph becomes the page's editable intro
     lede_html = lede_html.replace('<p class="hero-sub">', f'<p class="hero-sub" data-cms="pages.{slug}.intro">', 1)
     return f'''<section class="hero-photo hero-photo--short">
-  <img class="hero-bg" src="{page_img_src(slug, "hero", stock(STOCK[key], 1800))}" alt="{alt}" onerror="this.remove()" fetchpriority="high" data-cms-attr="src:pages.{slug}.hero_image">
+  <img class="hero-bg" src="{page_img_src(slug, "hero", stock(STOCK[key], 1800))}" alt="{alt}" onerror="this.remove()" fetchpriority="high"{pos} data-cms-attr="src:pages.{slug}.hero_image">
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="container">
     <div class="hero-content">
@@ -366,9 +369,13 @@ def related_section_v2(sec):
 CLEAR_ALIGNERS_BOOKING = ("Ready to find out if Invisalign or another clear aligner suits you? "
                           "Book your consultation online or call our Footscray practice. We will find "
                           "a time that works for you and answer any questions before your visit.")
+# The Clear Aligners hero photo has its subject on the right; on narrow screens the centred crop
+# cuts her off at the edge. Wide screens crop the photo vertically, so this has no effect there.
+CLEAR_ALIGNERS_HERO_POSITION = "80% 50%"
 
-def service_page(fname, url, category_label, category_url, booking_text=None):
-    """booking_text: optional page-specific booking paragraph; None keeps the standard one."""
+def service_page(fname, url, category_label, category_url, booking_text=None, hero_position=None):
+    """booking_text: optional page-specific booking paragraph; None keeps the standard one.
+    hero_position: optional object-position for the hero photo (see inner_hero)."""
     meta, sections = parse_copy(fname)
     slug = url.rstrip("/").split("/")[-1]
     begin_page(slug)
@@ -381,7 +388,8 @@ def service_page(fname, url, category_label, category_url, booking_text=None):
 
     html = [head_v2(meta["title"], meta["desc"], url), header_v2()]
     html.append(inner_hero(slug, category_label or "Our Services", meta["h1"],
-                           f'<p class="hero-sub">{md_inline(intro)}</p>', cta_html, trail))
+                           f'<p class="hero-sub">{md_inline(intro)}</p>', cta_html, trail,
+                           hero_position=hero_position))
     html.append(overview_section(remaining))
 
     skip = {"__lede__", "Frequently Asked Questions", "Related Services"}
@@ -1342,7 +1350,7 @@ def main():
     service_page("13-mouthguards-page-copy.md", "/services/general-preventive/mouthguards/", *gp)
     service_page("15-teeth-whitening-page-copy.md", "/services/cosmetic/teeth-whitening/", *cos)
     service_page("15b-clear-aligners-page-copy.md", "/services/cosmetic/clear-aligners/", *cos,
-                 booking_text=CLEAR_ALIGNERS_BOOKING)
+                 booking_text=CLEAR_ALIGNERS_BOOKING, hero_position=CLEAR_ALIGNERS_HERO_POSITION)
     service_page("16-porcelain-veneers-page-copy.md", "/services/cosmetic/veneers/", *cos)
     service_page("17-composite-bonding-page-copy.md", "/services/cosmetic/composite-bonding/", *cos)
     service_page("18-smile-makeovers-page-copy.md", "/services/cosmetic/smile-makeovers/", *cos)
