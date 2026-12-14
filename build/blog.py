@@ -458,6 +458,7 @@ def write_sitemap(posts, index_pages):
         ("/services/cosmetic/veneers/", "0.8", "monthly"),
         ("/services/cosmetic/composite-bonding/", "0.7", "monthly"),
         ("/services/cosmetic/smile-makeovers/", "0.7", "monthly"),
+        ("/services/cosmetic/clear-aligners/", "0.7", "monthly"),
         ("/services/restorative/", "0.8", "monthly"),
         ("/services/restorative/fillings/", "0.7", "monthly"),
         ("/services/restorative/crowns-bridges/", "0.7", "monthly"),

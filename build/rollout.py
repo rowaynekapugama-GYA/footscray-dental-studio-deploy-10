@@ -52,6 +52,7 @@ PAGE_IMG = {  # url-slug → (stock key, hero alt)
     "gum-disease-care": ("doc-f", "A caring clinician talking with a patient"),
     "mouthguards": ("medtech2", "Precision dental equipment detail"),
     "teeth-whitening": ("smile-w2", "A patient smiling after whitening treatment"),
+    "clear-aligners": ("smile-w", "Smiling patient relaxing in a dental chair"),
     "veneers": ("smile-w", "A patient with a bright, even smile"),
     "composite-bonding": ("smile-m", "A patient with a natural, confident smile"),
     "smile-makeovers": ("doc-f", "A clinician discussing a smile plan with a patient"),
@@ -106,6 +107,10 @@ PAGE_IMG_OVERRIDES = {
         "split": "https://i.imgur.com/xz5onx6.jpeg",
     },
     "teeth-whitening": {"hero": "https://i.imgur.com/PI253TK.png", "split": "https://i.imgur.com/QNDs09Q.png"},
+    # Self-hosted photo from the practice's own media library (also the featured image of the
+    # Teeth Straightening for Adults post); used for both slots, alt text in PAGE_IMG
+    "clear-aligners": {"hero": "/assets/img/blog/teeth-straightening-for-adults.webp",
+                       "split": "/assets/img/blog/teeth-straightening-for-adults.webp"},
     "smile-makeovers": {"hero": "https://i.imgur.com/VBDfYZu.png", "split": "https://i.imgur.com/bvuFiO1.jpeg"},
     "root-canal": {"hero": "https://i.imgur.com/Wr0gYZz.png", "split": "https://i.imgur.com/x2Iyrho.jpeg"},
     "veneers": {"hero": "https://i.imgur.com/ox4jP2y.png", "split": "https://i.imgur.com/cay1m4z.png"},
@@ -357,7 +362,13 @@ def related_section_v2(sec):
 '''
 
 # ================================================================ sub-service template
-def service_page(fname, url, category_label, category_url):
+# Page-specific booking paragraph for Clear Aligners (supplied with the page copy)
+CLEAR_ALIGNERS_BOOKING = ("Ready to find out if Invisalign or another clear aligner suits you? "
+                          "Book your consultation online or call our Footscray practice. We will find "
+                          "a time that works for you and answer any questions before your visit.")
+
+def service_page(fname, url, category_label, category_url, booking_text=None):
+    """booking_text: optional page-specific booking paragraph; None keeps the standard one."""
     meta, sections = parse_copy(fname)
     slug = url.rstrip("/").split("/")[-1]
     begin_page(slug)
@@ -398,7 +409,7 @@ def service_page(fname, url, category_label, category_url):
     html.append(faq_section_v2(get_section(sections, "Frequently Asked Questions"),
                                bg="section--white", cms_key=faq_key()))
     html.append(related_section_v2(get_section(sections, "Related Services")))
-    html.append(booking_section())
+    html.append(booking_section(supporting=booking_text) if booking_text else booking_section())
     html.append("</main>")
     html.append(footer_v2())
     write_page(url, "".join(html))
@@ -1222,11 +1233,14 @@ def prose_page(url, title, desc, h1, eyebrow, body_html, flag=True):
     html.append(footer_v2())
     write_page(url, "".join(html))
 
+# Cosmetic pages listed on the sitemap page but kept out of the header mega menu (COS_SUBS)
+COS_EXTRA = [("Clear Aligners", "/services/cosmetic/clear-aligners/")]
+
 def sitemap_page():
     def li(n, u):
         return f'<li><a href="{u}">{n}</a></li>'
     gp = "".join(li(n, u) for n, u in GP_SUBS)
-    cos = "".join(li(n, u) for n, u in COS_SUBS)
+    cos = "".join(li(n, u) for n, u in COS_SUBS + COS_EXTRA)
     res = "".join(li(n, u) for n, u in RES_SUBS)
     body = f'''<div class="sitemap-cols">
   <div>
@@ -1327,6 +1341,8 @@ def main():
     service_page("12-gum-disease-care-page-copy.md", "/services/general-preventive/gum-disease-care/", *gp)
     service_page("13-mouthguards-page-copy.md", "/services/general-preventive/mouthguards/", *gp)
     service_page("15-teeth-whitening-page-copy.md", "/services/cosmetic/teeth-whitening/", *cos)
+    service_page("15b-clear-aligners-page-copy.md", "/services/cosmetic/clear-aligners/", *cos,
+                 booking_text=CLEAR_ALIGNERS_BOOKING)
     service_page("16-porcelain-veneers-page-copy.md", "/services/cosmetic/veneers/", *cos)
     service_page("17-composite-bonding-page-copy.md", "/services/cosmetic/composite-bonding/", *cos)
     service_page("18-smile-makeovers-page-copy.md", "/services/cosmetic/smile-makeovers/", *cos)

@@ -21,6 +21,10 @@ import { createHash } from 'node:crypto'
  * 1 Dec 2026 (v3.4.0): Dr Adeela, Dr Zainab and Dr Nikhat get the bios and names from their new
  * Footscray content docs. Runs once; a bio or name already changed in the dashboard is kept.
  * 1 Dec 2026 (v3.4.1): "Dr Nikhat Hashmi Syeda" becomes "Dr Nikhat Syeda" wherever it is saved.
+ * 14 Dec 2026: the new Clear Aligners page gets its card on the Cosmetic Dentistry page, appended
+ * after the four existing cards. Runs once (recorded in _fixes). A card's link comes from the
+ * page's card template at the same position, so the card is only added while the saved list
+ * still holds exactly the four original cards; otherwise nothing changes and a note is logged.
  */
 export const BOOKING_URL = 'https://onlineappointment.carestack.au/?dn=asmiles&ln=1'
 export const BOOKING_ATTRS = `href="${BOOKING_URL}" target="_blank" rel="noopener noreferrer"`
@@ -99,6 +103,26 @@ const newBiosOnce = (v: any) => {
   }
   v._fixes = [...done, FIX_NEW_BIOS]
 }
+const FIX_CLEAR_ALIGNERS_CARD = 'cosmetic-card-clear-aligners-2026-12-14'
+const CLEAR_ALIGNERS_CARD = {
+  text: 'Clear aligners are custom-made, removable trays that gradually move teeth into a straighter position. If you are considering clear aligners in Footscray, our team offers Invisalign®, Spark and Angel Aligner, with treatment planned around your teeth and goals.',
+  title: 'Clear Aligners',
+}
+const notes: string[] = []
+const addClearAlignersCardOnce = (v: any) => {
+  const cards = v?.pages?.cosmetic?.cards
+  if (!Array.isArray(cards)) return
+  const done: string[] = Array.isArray(v._fixes) ? v._fixes : []
+  if (done.includes(FIX_CLEAR_ALIGNERS_CARD)) return
+  if (!cards.some((c: any) => /^\s*clear aligners\s*$/i.test(String(c?.title || '')))) {
+    if (cards.length !== 4) {
+      notes.push(`Clear Aligners card not added: the Cosmetic page has ${cards.length} saved cards, not the original 4. Add it in the dashboard as the last card.`)
+      return
+    }
+    cards.push({ ...CLEAR_ALIGNERS_CARD })
+  }
+  v._fixes = [...done, FIX_CLEAR_ALIGNERS_CARD]
+}
 const isOldHours = (rows: any) => Array.isArray(rows) && rows.length === OLD_HOURS.length
   && rows.every((r: any, i: number) => String(r?.days || '').trim() === OLD_HOURS[i][0] && String(r?.time || '').trim() === OLD_HOURS[i][1])
 
@@ -110,6 +134,7 @@ function fix(obj: any): { value: any; changed: boolean } {
   addDuyOnce(value)
   addProfileLinksOnce(value)
   newBiosOnce(value)
+  addClearAlignersCardOnce(value)
   return { value, changed: JSON.stringify(value) !== before }
 }
 
@@ -119,9 +144,10 @@ export async function applyContentFixes(payload: Payload, log: (m: string) => vo
     const r = fix(store.data)
     if (r.changed) {
       await payload.updateGlobal({ slug: 'site-content' as any, data: { data: r.value } as any, overrideAccess: true, depth: 0 })
-      log('content fixes: updated the saved website content (phone, hours, map link, booking buttons and link, Why us order, Dr Duy on the team page, profile links, new team bios)')
+      log('content fixes: updated the saved website content (phone, hours, map link, booking buttons and link, Why us order, Dr Duy on the team page, profile links, new team bios, Clear Aligners card)')
     }
   }
+  for (const n of notes.splice(0)) log('content fixes: ' + n)
   const settings: any = await payload.findGlobal({ slug: 'site-settings' as any, depth: 0, overrideAccess: true })
   if (settings) {
     const cur = { practice: settings.practice || {}, hours: (settings.hours || []).map((h: any) => ({ days: h.days, time: h.time })) }

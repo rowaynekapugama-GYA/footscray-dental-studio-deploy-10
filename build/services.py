@@ -6,6 +6,7 @@ SERVICE_ICONS = {
     "check-ups-cleans": "sparkle", "digital-xrays": "xray", "fluoride-treatments": "drop",
     "fissure-sealants": "shield", "gum-disease-care": "heart", "mouthguards": "guard",
     "teeth-whitening": "sparkle", "veneers": "smile", "composite-bonding": "layers",
+    "clear-aligners": "guard",
     "smile-makeovers": "smile", "fillings": "tooth", "crowns-bridges": "crown",
     "root-canal": "root", "dental-implants": "implant", "all-on-x-implants": "implant",
     "dentures": "denture", "emergency-dentistry": "alert", "childrens-dentistry": "child",

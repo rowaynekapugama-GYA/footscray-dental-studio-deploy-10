@@ -32,6 +32,9 @@ A tooth-coloured resin material applied and shaped to address minor imperfection
 **[Smile Makeovers / Full Mouth Planning](/services/cosmetic/smile-makeovers/)**
 A comprehensive, consultation-led approach for patients considering multiple cosmetic or restorative treatments together as part of a broader plan.
 
+**[Clear Aligners](/services/cosmetic/clear-aligners/)**
+Clear aligners are custom-made, removable trays that gradually move teeth into a straighter position. If you are considering clear aligners in Footscray, our team offers Invisalign®, Spark and Angel Aligner, with treatment planned around your teeth and goals.
+
 ---
 
 ## A Consultation-First Approach
