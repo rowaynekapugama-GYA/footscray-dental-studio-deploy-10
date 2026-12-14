@@ -174,13 +174,17 @@ def _team_menu(active):
   <a class="team-menu-all" href="/meet-the-team/"{all_cur}>Meet the whole team</a>
 </div>'''
 
+# Services menu, Cosmetic column: COS_SUBS plus Clear Aligners directly after Smile Makeovers.
+# Kept out of COS_SUBS itself so the footer, sitemap page and service-link lists are unchanged.
+COS_MENU = COS_SUBS + [("Clear Aligners", "/services/cosmetic/clear-aligners/")]
+
 def header_v2(active=""):
     def cur(path):
         return ' aria-current="page"' if active == path else ""
     team_active = active == "/meet-the-team/" or active.startswith("/dentists/")
     mega = f'''<div class="mega" id="services-mega">
   {_mega_col("General &amp; Preventive", "/services/general-preventive/", GP_SUBS, "general")}
-  {_mega_col("Cosmetic", "/services/cosmetic/", COS_SUBS, "cosmetic")}
+  {_mega_col("Cosmetic", "/services/cosmetic/", COS_MENU, "cosmetic")}
   {_mega_col("Restorative", "/services/restorative/", RES_SUBS, "restorative")}
   <div class="mega-col mega-featured">
     <a class="mega-img" href="/services/">
