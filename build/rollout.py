@@ -372,6 +372,10 @@ CLEAR_ALIGNERS_BOOKING = ("Ready to find out if Invisalign or another clear alig
 # The Clear Aligners hero photo has its subject on the right; on narrow screens the centred crop
 # cuts her off at the edge. Wide screens crop the photo vertically, so this has no effect there.
 CLEAR_ALIGNERS_HERO_POSITION = "80% 50%"
+# Category cards that are part of the page itself rather than the saved (dashboard) card list.
+# They carry no data-cms markers and sit after the saved cards (data-cms-list-tail), so they
+# show without any database change and cannot be edited, reordered or removed from the dashboard.
+FIXED_CATEGORY_CARDS = {"/services/cosmetic/clear-aligners/"}
 
 def service_page(fname, url, category_label, category_url, booking_text=None, hero_position=None):
     """booking_text: optional page-specific booking paragraph; None keeps the standard one.
@@ -451,6 +455,7 @@ def category_page(fname, url, label):
         card_img = (f'<img src="{card_src}" alt="{alt}" loading="lazy" onerror="this.remove()">'
                     if card_src else simg(key, w=1100, alt=alt))
         cards = [f'<div class="photo-card reveal">{card_img}</div>']
+        fixed_cards = []
         blocks = svc_sec["blocks"]
         i = 0
         while i < len(blocks):
@@ -466,7 +471,15 @@ def category_page(fname, url, label):
                 if i + 1 < len(blocks) and blocks[i + 1][0] == "p":
                     desc = blocks[i + 1][1]
                     i += 1
-            if name and u:
+            if name and u and u in FIXED_CATEGORY_CARDS:
+                ic = SERVICE_ICONS.get(u.rstrip("/").split("/")[-1], "tooth")
+                fixed_cards.append(f'''<article class="svc-card">
+  <span class="icon-tile">{ICONS[ic]}</span>
+  <h3><a href="{u}">{name}</a></h3>
+  <p>{md_inline(desc)}</p>
+  <span class="btn btn--sm btn--outline">Learn More</span>
+</article>''')
+            elif name and u:
                 ic = SERVICE_ICONS.get(u.rstrip("/").split("/")[-1], "tooth")
                 cards.append(f'''<article class="svc-card">
   <span class="icon-tile">{ICONS[ic]}</span>
@@ -475,13 +488,14 @@ def category_page(fname, url, label):
   <span class="btn btn--sm btn--outline">Learn More</span>
 </article>''')
             i += 1
+        tail_attr = f' data-cms-list-tail="{len(fixed_cards)}"' if fixed_cards else ""
         html.append(f'''<section class="section section--white" aria-labelledby="category-services">
   <div class="container">
     <div class="section-head section-head--center reveal">
       <span class="eyebrow">{label}</span>
       <h2 id="category-services" data-cms="pages.{slug}.cards_heading">{svc_sec["heading"]}</h2>
     </div>
-    <div class="grid grid--3 reveal-stagger" data-cms-list="pages.{slug}.cards" data-cms-list-skip="1">{"".join(cards)}</div>
+    <div class="grid grid--3 reveal-stagger" data-cms-list="pages.{slug}.cards" data-cms-list-skip="1"{tail_attr}>{"".join(cards + fixed_cards)}</div>
   </div>
 </section>
 ''')
