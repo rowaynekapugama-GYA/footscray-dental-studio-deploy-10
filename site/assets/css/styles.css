@@ -612,7 +612,11 @@ body.nav-open .nav-toggle .icon-close { display: block; }
 .svc-card h3 a { color: var(--navy); text-decoration: none; }
 .svc-card h3 a::after { content: ""; position: absolute; inset: 0; }
 .svc-card p { font-size: .93rem; color: var(--text-soft); margin: 0; }
-.svc-card .btn { margin-top: auto; position: relative; z-index: 1; }
+.svc-card .btn { margin-top: auto; }
+/* A <span> button is a visual cue only: let clicks fall through to the card's stretched title link. */
+.svc-card span.btn { pointer-events: none; }
+/* A real link button sits above the stretched link so it gets its own clicks and hover. */
+.svc-card a.btn { position: relative; z-index: 1; }
 .svc-card--featured { border-color: var(--navy); background: var(--white); }
 .svc-card--featured:hover { border-color: var(--navy); }
 

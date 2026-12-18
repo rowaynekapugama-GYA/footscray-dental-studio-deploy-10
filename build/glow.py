@@ -456,9 +456,8 @@ HEALTH_FUNDS = [
 HOME_SERVICE_CARDS = [
     ("General & Preventive Dentistry", "/services/general-preventive/", "general"),
     ("Cosmetic Dentistry", "/services/cosmetic/", "cosmetic"),
-    # NEW — no Clear Aligners page exists yet, so this points at the Cosmetic category
-    # for now and the description below is new copy awaiting client approval.
-    ("Clear Aligners", "/services/cosmetic/", "aligners",
+    # The description below is new copy awaiting client approval.
+    ("Clear Aligners", "/services/cosmetic/clear-aligners/", "aligners",
      "discreet, removable aligners that straighten teeth gradually"),
     ("Restorative Dentistry", "/services/restorative/", "restorative"),
     ("All-on-X Dental Implants", "/services/restorative/all-on-x-implants/", "implants"),
@@ -637,7 +636,7 @@ def home_v2():
   <span class="offer-badge">Current offer</span>
   <h3><a href="/special-offers/" data-cms="title">{md_inline(name)}</a></h3>
   <span class="offer-price{sm}" data-cms="price" data-cms-hide-if-empty>{price}</span>
-  <span class="btn btn--sm btn--outline">See All Offers</span>
+  <a class="btn btn--sm btn--outline" href="/special-offers/" tabindex="-1" aria-hidden="true">See All Offers</a>
 </article>''')
     html.append(f'''<section class="section section--off" aria-labelledby="current-offers">
   <div class="container">
